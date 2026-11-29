@@ -1,4 +1,12 @@
 // ════════════════════════════════════════
+// Custom Nav Links — Add yours here!
+// ════════════════════════════════════════
+const NAV_LINKS = [
+  // { label: 'GitHub', url: 'https://github.com/osc90official' },
+  // { label: 'Discord', url: 'https://discord.gg/xxx' },
+  // { label: 'YouTube', url: 'https://youtube.com/@xxx' },
+];
+
 // EmailJS Configuration
 // ════════════════════════════════════════
 
@@ -103,8 +111,21 @@ async function sendRequest(event) {
 
 document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('requestForm');
-
     if (form) {
         form.addEventListener('submit', sendRequest);
+    }
+
+    // Render nav links
+    const navLinksContainer = document.getElementById('nav-links');
+    if (navLinksContainer) {
+        NAV_LINKS.forEach(link => {
+            const a = document.createElement('a');
+            a.href = link.url;
+            a.textContent = link.label;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.className = 'nav-link';
+            navLinksContainer.appendChild(a);
+        });
     }
 });
